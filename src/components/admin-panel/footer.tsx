@@ -6,14 +6,9 @@ export function Footer() {
       <div className="mx-4 md:mx-8 flex h-14 items-center">
         <p className="text-xs md:text-sm leading-loose text-muted-foreground text-left">
           Powred By {" "}
-          <Link
-            href="https://aftercode.tn"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium underline underline-offset-4"
-          >
-            Aftercode
-          </Link>
+          
+            After
+          
         </p>
       </div>
     </div>

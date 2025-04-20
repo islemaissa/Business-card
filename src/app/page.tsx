@@ -1,38 +1,66 @@
-import Link from "next/link";
-import Image from "next/image";
-import { PanelsTopLeft } from "lucide-react";
-import { ArrowRightIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
-
-import { Button } from "@/components/ui/button";
-import { ModeToggle } from "@/components/mode-toggle";
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function HomePage() {
+  const router = useRouter();
+  const [role, setRole] = useState("admin"); // admin ou client
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // ici, tu peux mettre une vraie vérification plus tard
+    if (username && password) {
+      if (role === "admin") {
+        router.push("/admin-dashboard");
+      } else {
+        router.push("/dashboard");
+      }
+    } else {
+      alert("Veuillez remplir tous les champs.");
+    }
+  };
+
   return (
-    <div className="flex flex-col min-h-screen">
-      <main className="min-h-[calc(100vh-57px-97px)] flex-1">
-        <div className="container relative pb-10">
-          <section className="mx-auto flex max-w-[980px] flex-col items-center gap-2 py-8 md:py-12 md:pb-8 lg:py-24 lg:pb-6">
-            <h1 className="text-center text-3xl font-bold leading-tight tracking-tighter md:text-5xl lg:leading-[1.1]">
-              Homepahe
-            </h1>
-            <div className="flex w-full items-center justify-center space-x-4 py-4 md:pb-6">
-              <Button variant="default" asChild>
-                <Link href="/dashboard">
-                  Demo
-                  <ArrowRightIcon className="ml-2" />
-                </Link>
-              </Button>
-              <Button variant="outline" asChild>
-                <Link
-                  href="/login"
-                >
-                  Login
-                </Link>
-              </Button>
-            </div>
-          </section>
+    <div className="min-h-screen flex items-center justify-center">
+      <form onSubmit={handleLogin} className="space-y-4 p-6 border rounded shadow">
+        <h1 className="text-xl font-bold">Connexion</h1>
+        <div>
+          <label>Nom d'utilisateur</label>
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="border p-2 w-full"
+          />
         </div>
-      </main>
+        <div>
+          <label>Mot de passe</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="border p-2 w-full"
+          />
+        </div>
+        <div>
+          <label>Rôle</label>
+          <select
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+            className="border p-2 w-full"
+          >
+            <option value="admin">Admin</option>
+            <option value="client">Client</option>
+          </select>
+        </div>
+        <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded">
+          Se connecter
+        </button>
+      </form>
     </div>
   );
 }
+

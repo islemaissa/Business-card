@@ -33,9 +33,9 @@ import {
         groupLabel: "",
         menus: [
           {
-            href: "/dashboard",
+            href: "/admin-dashboard",
             label: "Dashboard",
-            active: pathname.includes("/dashboard"),
+            active: pathname.includes("/admin-dashboard"),
             icon: LayoutGrid,
             submenus: []
           }
@@ -46,32 +46,28 @@ import {
         menus: [
           {
             href: "",
-            label: "Posts",
+            label: "Content1",
             active: pathname.includes("/posts"),
             icon: SquarePen,
             submenus: [
               {
                 href: "/posts",
-                label: "All Posts",
+                label: "getion content",
                 active: pathname === "/posts"
               },
-              {
-                href: "/posts/new",
-                label: "New Post",
-                active: pathname === "/posts/new"
-              }
+              
             ]
           },
           {
             href: "/categories",
-            label: "Categories",
+            label: "content2",
             active: pathname.includes("/categories"),
             icon: Bookmark,
             submenus: []
           },
           {
             href: "/tags",
-            label: "Tags",
+            label: "content4",
             active: pathname.includes("/tags"),
             icon: Tag,
             submenus: []
