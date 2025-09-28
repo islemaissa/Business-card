@@ -61,7 +61,7 @@ fun BusinessCard() {
 
 @Composable
 fun ProfileSection() {
-    val image = painterResource(id = R.drawable.android_logo)
+    val image = painterResource(id = R.drawable.android_logo__1_)
     Image(
         painter = image,
         contentDescription = "Logo Android",
@@ -73,7 +73,7 @@ fun ProfileSection() {
     Spacer(modifier = Modifier.height(16.dp))
 
     Text(
-        text = "Jennifer Doe",
+        text = "Islem Aissa",
         fontSize = 50.sp,
 
         color = Color.Black,
@@ -113,7 +113,7 @@ fun ContactSection() {
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "+11 (123) 444 555 666",
+                text = "+216 23 244 033",
                 fontSize = 18.sp,
                 color = Color.Black)
         }
@@ -150,7 +150,7 @@ fun ContactSection() {
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "jen.doe@android.com",
+                text = "aissaislem@gmail.com",
                 fontSize = 18.sp,
                 color = Color.Black
             )
